@@ -1,0 +1,1 @@
+En este apartado se expondrán resúmenes de todo lo hablado y acordado en las reuniones.
