@@ -52,7 +52,42 @@
         channel: //canal al que pertenece. (si es un comentario de canal),
         record: //record al que pertenece. (si es un comentario de record)
     };
+```
 
+### Documents
 
+```javascript
+    var doc = {
+        _id: //idMongo,
+        record: //record al que pertenecen,
+        doc: {
+             title: //titulo del documento (único para el record),
+             theme: //tema del editor tras último cambio, 
+             mode: //tema del editor tras el último cambio,
+             value: //último estado del contenido del editor
+        }
+    };
+```
+### Users
+
+Colección de usuarios de Mongo. Se pensará más en el objeto user al diseñar la página de configuración de usuario.
+
+### Notifications
+
+```javascript
+    var notification = {
+        _id: //idMongo,
+        userToNotify: //username,
+        userGenerator: //username || unknown,
+        message: ,
+        ObjNotificated: {
+             title: //puede ser titulo de un canal, titulo de un record,
+             id: //canalId, recordId.
+        }
+    };
+
+//el mensaje sería {{userGenerator}} + {{message}} + {{object}}
+
+```
 
 
