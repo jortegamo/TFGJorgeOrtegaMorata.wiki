@@ -146,10 +146,13 @@
 
     var comment = {
         _id: //idMongo,
-        author: //username || unknown,
-        message: //contenido del comentario,
-        channel: //canal al que pertenece. (si es un comentario de canal),
-        record: //record al que pertenece. (si es un comentario de record)
+        author: //id_user,
+        createdAt: //fecha de creación,
+        text: //texto del mensaje,
+        contextId: //idChannel, idLesson, idRecord,
+        replies_count: //contador para respuestas,
+        isReply: //(boolean) indica si es una respuesta a otro comentario,
+        comment_id: //identificador del comentario del que es respuesta
     };
 ```
 
@@ -164,7 +167,9 @@
              theme: //tema del editor tras último cambio, 
              mode: //tema del editor tras el último cambio,
              value: //último estado del contenido del editor
-        }
+        },
+        start: //(boolean) (True)? comienzo grabación : se ha creado durante la grabación 
+               //o es el estado final de otro inicial.
     };
 ```
 ### Users
