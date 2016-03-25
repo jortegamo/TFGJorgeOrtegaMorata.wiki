@@ -140,19 +140,33 @@
     };
 ```
 
-### Comments
+### Documents
+
+```javascript
+    var doc = {
+        _id: //idMongo,
+        record: //record al que pertenecen,
+        doc: {
+             title: //titulo del documento (único para el record),
+             theme: //tema del editor tras último cambio, 
+             mode: //tema del editor tras el último cambio,
+             value: //último estado del contenido del editor
+        },
+        start: //(boolean) (True)? comienzo grabación : se ha creado durante la grabación 
+               //o es el estado final de otro inicial.
+    };
+```
+
+### ConversationAlerts
 
 ```javascript
 
-    var comment = {
+    var conversationAlert = {
         _id: //idMongo,
-        author: //id_user,
-        createdAt: //fecha de creación,
-        text: //texto del mensaje,
-        contextId: //idChannel, idLesson, idRecord,
-        replies_count: //contador para respuestas,
-        isReply: //(boolean) indica si es una respuesta a otro comentario,
-        comment_id: //identificador del comentario del que es respuesta
+        user_id: //usuario al que se le muestra la alerta,
+        conversation_id: //id de la conversación de la que procede,
+        alertsAllow: //flag (boolean) si es true se muestran las alertas y si es false no.
+        alerts_count: //contador de alertas
     };
 ```
 
@@ -170,6 +184,54 @@
         },
         start: //(boolean) (True)? comienzo grabación : se ha creado durante la grabación 
                //o es el estado final de otro inicial.
+    };
+```
+
+### Relations
+
+Las relaciones se traducen en contactos.
+
+```javascript
+    var relation = {
+        _id: //idMongo,
+        createdAt: //fecha creación,
+        users: //[id_user_requested, id_user_applicant],
+};
+```
+
+### Requests
+
+```javascript
+    var request = {
+        _id: //idMongo,
+        requested: //{id: id_user, delete: boolean},
+        applicant: //{id: id_user, delete: boolean},
+        status: //(string) 'pending', 'accepted', 'refused'
+    };
+
+    //el campo delete de cada usuario marca cuando una solicitud no debe mostrarse para ese usuario.
+```
+
+### Tags
+
+```javascript
+    var tag = {
+        _id: //idMongo,
+        name: //nombre para la etiqueta
+    };
+```
+
+### Notifications
+
+```javascript
+    var notification = {
+        _id: //idMongo,
+        to: //id_user destinatario,
+        from: //id_user origen,
+        parentContext_id: //es el id de la lección, record o channel en el que se ha producido,
+        urlParameters: //son los parámetros para construir el enlace al clickar sobre la notificación,
+        type: //(string) 'channel', 'record', 'comment', etc,
+        message: //(string) de contenido HTML
     };
 ```
 ### Users
