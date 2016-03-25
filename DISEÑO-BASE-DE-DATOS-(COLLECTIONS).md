@@ -41,7 +41,7 @@
         duration: //duración en milisegundos de la grabación.
         isReply: //(boolean) indica si se trata de una respuesta a otro record.
         parent_id: //idMongo del record al que responde.
-        track: {_id: 'id del track en SoundCloud', link: 'link SoundCloud'}
+        track: //{_id: 'id del track en SoundCloud', link: 'link SoundCloud'}
     }; 
 
 
