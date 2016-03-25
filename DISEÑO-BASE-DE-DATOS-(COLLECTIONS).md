@@ -236,7 +236,17 @@ Las relaciones se traducen en contactos.
 ```
 ### Users
 
-Colección de usuarios de Mongo. Se pensará más en el objeto user al diseñar la página de configuración de usuario.
+```javascript
+    var user = {
+        _id: //idMongo,
+        username: //nombre de usuario (único),
+        avatar: //avatar del usuario,
+        banner: //banner de la pagina de usuario,
+        description: //descripción del usuario,
+        status: //estado de conexión,
+        ... //otros campos establecidos por meteor-accounts.
+    };
+```
 
 ### Notifications
 
